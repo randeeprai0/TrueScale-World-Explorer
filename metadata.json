@@ -1,0 +1,6 @@
+{
+  "name": "True Size Replica",
+  "description": "Geographical visualization comparing true sizes of countries un-distorted by the Mercator projection",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
