@@ -246,9 +246,9 @@ export function Map() {
   // When switching to equirectangular, we can't easily change the leaflet CRS on the fly inside MapContainer
   // without remounting it, but we can change the Map CRS by providing a key to MapContainer
   
-  const mapStyle = darkMode 
-    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-    : 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}'; // standard google map
+  const mapStyle = darkMode
+      ? 'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png'
+      : 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}';
 
   return (
     <div id="map-container" className="w-full h-full absolute inset-0 z-0">
@@ -261,23 +261,40 @@ export function Map() {
         className="w-full h-full"
         worldCopyJump={true}
         zoomControl={false}
+        scrollWheelZoom={true}
+        doubleClickZoom={true}
+        touchZoom={true}
       >
         {projection === 'equirectangular' ? (
           <>
-            {/* Fallback country outlines if WMS is slow to load or down */}
+            {/* Fallback country outlines if WMS/tile layer is slow to load or down */}
             {countries.map(c => (
                <GeoJSON 
                  key={c.properties?.name || Math.random()} 
                  data={c} 
                  style={{ 
-                   fillColor: darkMode ? '#1e293b' : '#e2e8f0', 
-                   color: darkMode ? '#334155' : '#cbd5e1', 
+                   fillColor: darkMode ? '#0f172a' : '#e2e8f0', 
+                   color: darkMode ? '#64748b' : '#cbd5e1', 
                    weight: 1, 
-                   fillOpacity: 0.5 
+                   fillOpacity: 0.65 
                  }}
                  interactive={false}
                />
             ))}
+            {darkMode && (
+              <GeoJSON
+                key="india-highlight"
+                data={countries.find(c => c.properties?.name?.toLowerCase() === 'india')}
+                style={{
+                  fillColor: 'transparent',
+                  color: '#f97316',
+                  weight: 2.5,
+                  opacity: 0.95,
+                  dashArray: '6 4',
+                }}
+                interactive={false}
+              />
+            )}
             <WMSTileLayer
               url="https://ows.terrestris.de/osm/service"
               layers="OSM-WMS"

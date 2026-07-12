@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { useStore, Layer } from '../store';
-import { Search, X, MapPin, Trash2, Moon, Sun, Target, ChevronLeft, Menu, Globe2, Map as MapIcon, Info, Camera, Loader2 } from 'lucide-react';
+import { Search, X, MapPin, Trash2, Moon, Sun, Target, ChevronLeft, Menu, Globe2, Map as MapIcon, Info, Camera, Loader2, Sparkles } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { AboutModal } from './AboutModal';
 import { HowItWorksModal } from './HowItWorksModal';
