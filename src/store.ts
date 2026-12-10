@@ -56,6 +56,29 @@ interface MapStore {
   setShowHowItWorks: (show: boolean) => void;
 }
 
+let worldBankCountriesPromise: Promise<any[]> | null = null;
+
+async function resolveWorldBankCode(country: CountryFeature): Promise<string | null> {
+  const existingCode = String(country.properties.iso_a3 || '').toUpperCase();
+  if (/^[A-Z]{3}$/.test(existingCode)) return existingCode;
+
+  if (!worldBankCountriesPromise) {
+    worldBankCountriesPromise = fetch('https://api.worldbank.org/v2/country?format=json&per_page=400')
+      .then((response) => response.ok ? response.json() : [])
+      .then((data) => Array.isArray(data) ? data[1] || [] : [])
+      .catch(() => []);
+  }
+
+  const countries = await worldBankCountriesPromise;
+  const name = country.properties.name.toLowerCase();
+  const match = countries.find((item: any) => {
+    const worldBankName = String(item.name || '').toLowerCase();
+    return worldBankName === name || worldBankName.startsWith(`${name},`) || name.startsWith(worldBankName);
+  });
+
+  return match?.id || null;
+}
+
 const colors = [
   '#f43f5e', // rose
   '#8b5cf6', // violet
@@ -89,32 +112,44 @@ export const useStore = create<MapStore>((set, get) => ({
     });
 
     try {
-      const q = country.id || country.properties.iso_a3;
-      let res;
-      if (q) {
-        let code = String(q).padStart(3, '0');
-        res = await fetch(`https://restcountries.com/v3.1/alpha/${code}`);
-      } else {
-        res = await fetch(`https://restcountries.com/v3.1/name/${encodeURIComponent(country.properties.name)}?fullText=true`);
-      }
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data[0]) {
-          const info = {
-            population: data[0].population,
-            region: data[0].region,
-            subregion: data[0].subregion,
-            capital: data[0].capital,
-            area: data[0].area,
-            flag: data[0].flags?.svg || data[0].flags?.png,
-          };
-          set((state) => ({
-            layers: state.layers.map(l => l.id === id ? { ...l, info } : l)
-          }));
-        }
-      }
-    } catch (e) {
-      console.warn("Could not fetch country info");
+      const code = await resolveWorldBankCode(country);
+      if (!code) return;
+
+      const [countryResponse, populationResponse, areaResponse] = await Promise.all([
+        fetch(`https://api.worldbank.org/v2/country/${encodeURIComponent(code)}?format=json`),
+        fetch(`https://api.worldbank.org/v2/country/${encodeURIComponent(code)}/indicator/SP.POP.TOTL?format=json&per_page=1`),
+        fetch(`https://api.worldbank.org/v2/country/${encodeURIComponent(code)}/indicator/AG.SRF.TOTL.K2?format=json&per_page=5`),
+      ]);
+
+      if (!countryResponse.ok || !populationResponse.ok || !areaResponse.ok) return;
+
+      const [countryData, populationData, areaData] = await Promise.all([
+        countryResponse.json(),
+        populationResponse.json(),
+        areaResponse.json(),
+      ]);
+
+      const countryDetails = Array.isArray(countryData) ? countryData[1]?.[0] : undefined;
+      const populationRecord = Array.isArray(populationData) ? populationData[1]?.find((item: any) => item.value != null) : undefined;
+      const areaRecord = Array.isArray(areaData) ? areaData[1]?.find((item: any) => item.value != null) : undefined;
+
+      if (!countryDetails) return;
+
+      const iso2 = countryDetails.iso2Code;
+      const info = {
+        population: populationRecord?.value,
+        region: countryDetails.region?.value,
+        subregion: undefined,
+        capital: countryDetails.capitalCity ? [countryDetails.capitalCity] : undefined,
+        area: areaRecord?.value,
+        flag: iso2 ? `https://flagcdn.com/w80/${String(iso2).toLowerCase()}.png` : undefined,
+      };
+
+      set((state) => ({
+        layers: state.layers.map(l => l.id === id ? { ...l, info } : l)
+      }));
+    } catch {
+      // Country data is optional; the geometry and comparison controls remain usable.
     }
   },
   removeLayer: (id) => set((state) => ({ layers: state.layers.filter(l => l.id !== id) })),

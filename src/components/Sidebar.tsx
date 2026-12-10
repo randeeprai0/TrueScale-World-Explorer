@@ -139,7 +139,7 @@ export function Sidebar() {
           <div className={cn("max-h-60 overflow-y-auto w-full p-2 border-t", darkMode ? "border-slate-800" : "border-slate-200")}>
             {searchResults.map(country => (
               <button
-                key={country.properties.iso_a3 || country.id}
+                key={`${country.properties.iso_a3 || country.id || country.properties.name}-${country.properties.name}`}
                 onClick={() => addLayerBase(country)}
                 className={cn(
                   "w-full text-left px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-3 transition-colors",

@@ -268,9 +268,9 @@ export function Map() {
         {projection === 'equirectangular' ? (
           <>
             {/* Fallback country outlines if WMS/tile layer is slow to load or down */}
-            {countries.map(c => (
+            {countries.map((c, index) => (
                <GeoJSON 
-                 key={c.properties?.name || Math.random()} 
+                 key={`country-${c.properties?.name || 'unknown'}-${index}`}
                  data={c} 
                  style={{ 
                    fillColor: darkMode ? '#0f172a' : '#e2e8f0', 

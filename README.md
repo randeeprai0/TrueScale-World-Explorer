@@ -205,16 +205,3 @@ Contributions are welcome.
 MIT License
 
 ---
-
-# Inspiration
-
-Inspired by:
-
-[The True Size Of...](https://thetruesize.com/?utm_source=chatgpt.com)
-
----
-
-# Author
-
-Your Name
-GitHub: [https://github.com/your-username](https://github.com/your-username)
