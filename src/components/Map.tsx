@@ -215,6 +215,7 @@ function CustomMapControls() {
     )}>
       <button 
         onClick={() => map.zoomIn()}
+        aria-label="Zoom in"
         className={cn(
           "w-10 h-10 flex items-center justify-center transition-colors border-b focus:outline-none",
           darkMode ? "text-slate-300 hover:bg-slate-700 border-slate-700/50" : "text-slate-700 hover:bg-slate-100 border-slate-200/50"
@@ -225,6 +226,7 @@ function CustomMapControls() {
       </button>
       <button 
         onClick={() => map.zoomOut()}
+        aria-label="Zoom out"
         className={cn(
           "w-10 h-10 flex items-center justify-center transition-colors focus:outline-none",
           darkMode ? "text-slate-300 hover:bg-slate-700" : "text-slate-700 hover:bg-slate-100"

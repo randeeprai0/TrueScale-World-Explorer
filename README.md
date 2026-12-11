@@ -1,4 +1,4 @@
-# True Size Country Comparison Map
+# TrueScale World Explorer
 
 An interactive geographic visualization web app that lets users drag and compare countries on a world map while preserving their actual relative size across different latitudes. The project demonstrates Mercator projection distortion correction using real-time GIS scaling and country overlays.
 
@@ -28,7 +28,7 @@ An interactive geographic visualization web app that lets users drag and compare
 * React
 * TypeScript
 * Tailwind CSS
-* Mapbox GL JS / D3.js
+* React Leaflet
 * Zustand
 
 ## GIS & Mapping
@@ -38,10 +38,9 @@ An interactive geographic visualization web app that lets users drag and compare
 * TopoJSON
 * GeoJSON
 
-## Optional Backend
+## Backend
 
-* Node.js
-* Express
+No backend is required. Country data is loaded from public data sources in the browser.
 
 ---
 
@@ -60,21 +59,18 @@ Example:
 
 ```bash
 src/
-│
 ├── components/
-│   ├── Map/
-│   ├── Sidebar/
-│   ├── CountryLayer/
-│   ├── Controls/
-│   └── InfoPanel/
-│
-├── hooks/
-├── store/
+│   ├── AboutModal.tsx
+│   ├── HowItWorksModal.tsx
+│   ├── Map.tsx
+│   ├── Sidebar.tsx
+│   └── Tooltip.tsx
+├── lib/
 ├── utils/
-├── data/
-├── services/
-├── styles/
-└── App.tsx
+├── App.tsx
+├── index.css
+├── main.tsx
+└── store.ts
 ```
 
 ---
@@ -84,8 +80,8 @@ src/
 ## Clone Repository
 
 ```bash
-git clone https://github.com/your-username/true-size-map.git
-cd true-size-map
+git clone https://github.com/randeeprai0/TrueScale-World-Explorer.git
+cd TrueScale-World-Explorer
 ```
 
 ## Install Dependencies
@@ -98,16 +94,6 @@ npm install
 
 ```bash
 npm run dev
-```
-
----
-
-# Environment Variables
-
-Create a `.env` file:
-
-```env
-VITE_MAPBOX_TOKEN=your_mapbox_token
 ```
 
 ---
@@ -128,7 +114,6 @@ npm run lint       # Run ESLint
 * Natural Earth Dataset
 * GeoJSON Country Boundaries
 * OpenStreetMap
-* Mapbox
 
 ---
 

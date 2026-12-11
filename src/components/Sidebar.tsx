@@ -117,7 +117,8 @@ export function Sidebar() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search country (⌘K)"
+            aria-label="Search countries"
+            placeholder="Search country (Ctrl/Cmd + K)"
             className={cn(
               "w-full pl-10 pr-4 py-2 rounded-xl outline-none transition-all placeholder:text-sm text-sm font-medium",
               darkMode 
@@ -128,6 +129,8 @@ export function Sidebar() {
           {searchQuery && (
             <button 
               onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
+              title="Clear search"
               className={cn("absolute right-6 top-1/2 -translate-y-1/2 p-1 rounded-full", darkMode ? "hover:bg-slate-700 text-slate-400" : "hover:bg-slate-200 text-slate-500")}
             >
               <X className="w-3 h-3" />
@@ -166,6 +169,7 @@ export function Sidebar() {
             <button
               onClick={takeScreenshot}
               disabled={isCapturing}
+              aria-label="Download screenshot"
               title="Screenshot"
               className={cn("p-1.5 rounded-lg transition-colors", darkMode ? "hover:bg-slate-800 text-slate-400" : "hover:bg-slate-100 text-slate-500", isCapturing && "opacity-50 cursor-not-allowed")}
             >
@@ -173,6 +177,7 @@ export function Sidebar() {
             </button>
             <button
               onClick={() => setProjection(projection === 'mercator' ? 'equirectangular' : 'mercator')}
+              aria-label={projection === 'mercator' ? "Switch to equirectangular projection" : "Switch to Mercator projection"}
               title={projection === 'mercator' ? "Switch to Globe Size (Equirectangular)" : "Switch to Mercator"}
               className={cn("p-1.5 rounded-lg transition-colors", darkMode ? "hover:bg-slate-800 text-slate-400" : "hover:bg-slate-100 text-slate-500", projection === 'equirectangular' && "text-blue-500 bg-blue-500/10 hover:bg-blue-500/20")}
             >
@@ -180,6 +185,7 @@ export function Sidebar() {
             </button>
             <button
               onClick={resetMap}
+              aria-label="Clear all country layers"
               title="Clear all"
               className={cn("p-1.5 rounded-lg transition-colors", darkMode ? "hover:bg-slate-800 text-slate-400" : "hover:bg-slate-100 text-slate-500")}
             >
@@ -187,6 +193,7 @@ export function Sidebar() {
             </button>
             <button
               onClick={toggleDarkMode}
+              aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"}
               title="Toggle Theme"
               className={cn("p-1.5 rounded-lg transition-colors", darkMode ? "hover:bg-slate-800 text-slate-400" : "hover:bg-slate-100 text-slate-500")}
             >
@@ -217,6 +224,7 @@ export function Sidebar() {
                       type="color" 
                       value={layer.color}
                       onChange={(e) => updateLayerColor(layer.id, e.target.value)}
+                      aria-label={`Change ${layer.country.properties.name} color`}
                       className="w-5 h-5 rounded cursor-pointer border-0 p-0 bg-transparent shrink-0" 
                     />
                     <span className={cn("text-base font-bold flex items-center gap-2 truncate drop-shadow-sm", darkMode ? "text-slate-100" : "text-slate-800")}>
@@ -228,6 +236,8 @@ export function Sidebar() {
                   </div>
                   <button 
                     onClick={() => removeLayer(layer.id)}
+                    aria-label={`Remove ${layer.country.properties.name}`}
+                    title={`Remove ${layer.country.properties.name}`}
                     className={cn("p-1.5 rounded-md hover:bg-black/10 transition-colors opacity-70 hover:opacity-100", darkMode ? "text-slate-100" : "text-slate-800")}
                   >
                     <X className="w-4 h-4" />
@@ -272,6 +282,7 @@ export function Sidebar() {
                     step="0.1" 
                     value={layer.opacity}
                     onChange={(e) => updateLayerOpacity(layer.id, parseFloat(e.target.value))}
+                    aria-label={`${layer.country.properties.name} opacity`}
                     className="flex-1 h-1.5 rounded-lg appearance-none cursor-pointer border border-black/10"
                     style={{ background: layer.color, appearance: 'none' }}
                   />
