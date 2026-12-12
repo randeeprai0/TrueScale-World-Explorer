@@ -248,10 +248,6 @@ export function Map() {
   // When switching to equirectangular, we can't easily change the leaflet CRS on the fly inside MapContainer
   // without remounting it, but we can change the Map CRS by providing a key to MapContainer
   
-  const mapStyle = darkMode
-      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-      : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-
   return (
     <div id="map-container" className="w-full h-full absolute inset-0 z-0">
       <MapContainer 
@@ -308,9 +304,10 @@ export function Map() {
           </>
         ) : (
           <TileLayer
-            key={mapStyle} // force reload on theme toggle
-            url={mapStyle}
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+            key={darkMode ? 'dark' : 'light'}
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            className={darkMode ? 'dark-map-tiles' : ''}
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           />
         )}
         <ScaleControl position="bottomright" />
