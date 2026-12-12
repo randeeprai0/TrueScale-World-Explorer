@@ -5,6 +5,7 @@
 
 import { useEffect } from 'react';
 import * as topojson from 'topojson-client';
+import { Analytics } from '@vercel/analytics/react';
 import { useStore, CountryFeature } from './store';
 import { Map } from './components/Map';
 import { Sidebar } from './components/Sidebar';
@@ -56,6 +57,7 @@ export default function App() {
       <Map />
       <Sidebar />
       <Tooltip />
+      <Analytics />
     </div>
   );
 }
