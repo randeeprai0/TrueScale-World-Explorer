@@ -174,6 +174,27 @@ Multiple countries can be layered with adjustable transparency.
 
 ---
 
+# Support the Creator
+
+If TrueScale World Explorer is useful to you, support its creator by starring the project or connecting on social media:
+
+<p align="center">
+  <a href="https://github.com/randeeprai0/TrueScale-World-Explorer">
+    <img alt="Star TrueScale World Explorer on GitHub" src="https://img.shields.io/github/stars/randeeprai0/TrueScale-World-Explorer?style=for-the-badge&logo=github&label=Star%20the%20project" />
+  </a>
+  <a href="https://github.com/randeeprai0">
+    <img alt="Visit GitHub profile" src="https://img.shields.io/badge/GitHub-Visit%20profile-181717?style=for-the-badge&logo=github" />
+  </a>
+  <a href="https://www.linkedin.com/in/randeep-kumar-rai-291614321">
+    <img alt="Connect on LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
+  </a>
+  <a href="https://www.instagram.com/editing_auraa?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==">
+    <img alt="Follow on Instagram" src="https://img.shields.io/badge/Instagram-Follow-E4405F?style=for-the-badge&logo=instagram&logoColor=white" />
+  </a>
+</p>
+
+---
+
 # Contributing
 
 Contributions are welcome.
