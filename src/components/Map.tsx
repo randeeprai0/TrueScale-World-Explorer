@@ -249,8 +249,8 @@ export function Map() {
   // without remounting it, but we can change the Map CRS by providing a key to MapContainer
   
   const mapStyle = darkMode
-      ? 'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png'
-      : 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}';
+      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+      : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
 
   return (
     <div id="map-container" className="w-full h-full absolute inset-0 z-0">
@@ -302,6 +302,7 @@ export function Map() {
               layers="OSM-WMS"
               format="image/png"
               transparent={true}
+              className={darkMode ? 'dark-map-tiles' : ''}
               attribution='&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, &copy; <a href="http://terrestris.de">terrestris</a>'
             />
           </>
