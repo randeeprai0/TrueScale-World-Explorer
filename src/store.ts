@@ -2,6 +2,82 @@ import { create } from 'zustand';
 import { Feature } from 'geojson';
 import { getCentroid } from './utils/geo';
 
+export const mapLanguages = [
+  { value: 'af', label: 'Afrikaans' },
+  { value: 'sq', label: 'Albanian' },
+  { value: 'am', label: 'Amharic' },
+  { value: 'ar', label: 'Arabic' },
+  { value: 'hy', label: 'Armenian' },
+  { value: 'az', label: 'Azerbaijani' },
+  { value: 'eu', label: 'Basque' },
+  { value: 'be', label: 'Belarusian' },
+  { value: 'bn', label: 'Bengali' },
+  { value: 'bs', label: 'Bosnian' },
+  { value: 'bg', label: 'Bulgarian' },
+  { value: 'my', label: 'Burmese' },
+  { value: 'ca', label: 'Catalan' },
+  { value: 'zh-CN', label: 'Chinese (Simplified)' },
+  { value: 'zh-TW', label: 'Chinese (Traditional)' },
+  { value: 'hr', label: 'Croatian' },
+  { value: 'cs', label: 'Czech' },
+  { value: 'da', label: 'Danish' },
+  { value: 'nl', label: 'Dutch' },
+  { value: 'en', label: 'English' },
+  { value: 'et', label: 'Estonian' },
+  { value: 'fil', label: 'Filipino' },
+  { value: 'fi', label: 'Finnish' },
+  { value: 'fr', label: 'French' },
+  { value: 'gl', label: 'Galician' },
+  { value: 'ka', label: 'Georgian' },
+  { value: 'de', label: 'German' },
+  { value: 'el', label: 'Greek' },
+  { value: 'gu', label: 'Gujarati' },
+  { value: 'iw', label: 'Hebrew' },
+  { value: 'hi', label: 'Hindi' },
+  { value: 'hu', label: 'Hungarian' },
+  { value: 'is', label: 'Icelandic' },
+  { value: 'id', label: 'Indonesian' },
+  { value: 'it', label: 'Italian' },
+  { value: 'ja', label: 'Japanese' },
+  { value: 'kn', label: 'Kannada' },
+  { value: 'kk', label: 'Kazakh' },
+  { value: 'km', label: 'Khmer' },
+  { value: 'ko', label: 'Korean' },
+  { value: 'ky', label: 'Kyrgyz' },
+  { value: 'lo', label: 'Lao' },
+  { value: 'lv', label: 'Latvian' },
+  { value: 'lt', label: 'Lithuanian' },
+  { value: 'mk', label: 'Macedonian' },
+  { value: 'ms', label: 'Malay' },
+  { value: 'ml', label: 'Malayalam' },
+  { value: 'mr', label: 'Marathi' },
+  { value: 'mn', label: 'Mongolian' },
+  { value: 'ne', label: 'Nepali' },
+  { value: 'no', label: 'Norwegian' },
+  { value: 'fa', label: 'Persian' },
+  { value: 'pl', label: 'Polish' },
+  { value: 'pt', label: 'Portuguese' },
+  { value: 'pa', label: 'Punjabi' },
+  { value: 'ro', label: 'Romanian' },
+  { value: 'ru', label: 'Russian' },
+  { value: 'sr', label: 'Serbian' },
+  { value: 'sk', label: 'Slovak' },
+  { value: 'sl', label: 'Slovenian' },
+  { value: 'es', label: 'Spanish' },
+  { value: 'sw', label: 'Swahili' },
+  { value: 'sv', label: 'Swedish' },
+  { value: 'ta', label: 'Tamil' },
+  { value: 'te', label: 'Telugu' },
+  { value: 'th', label: 'Thai' },
+  { value: 'tr', label: 'Turkish' },
+  { value: 'uk', label: 'Ukrainian' },
+  { value: 'ur', label: 'Urdu' },
+  { value: 'uz', label: 'Uzbek' },
+  { value: 'vi', label: 'Vietnamese' },
+] as const;
+
+export type MapLanguage = (typeof mapLanguages)[number]['value'];
+
 export interface CountryFeature extends Feature {
   properties: {
     name: string;
@@ -45,6 +121,8 @@ interface MapStore {
   setDraggingLayerId: (id: string | null) => void;
   darkMode: boolean;
   toggleDarkMode: () => void;
+  mapLanguage: MapLanguage;
+  setMapLanguage: (language: MapLanguage) => void;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
   resetMap: () => void;
@@ -169,6 +247,8 @@ export const useStore = create<MapStore>((set, get) => ({
   setDraggingLayerId: (id) => set({ draggingLayerId: id }),
   darkMode: false,
   toggleDarkMode: () => set((state) => ({ darkMode: !state.darkMode })),
+  mapLanguage: 'en',
+  setMapLanguage: (language) => set({ mapLanguage: language }),
   searchQuery: '',
   setSearchQuery: (q) => set({ searchQuery: q }),
   resetMap: () => set({ layers: [], activeLayerId: null, searchQuery: '' }),

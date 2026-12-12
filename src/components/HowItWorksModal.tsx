@@ -1,14 +1,19 @@
 import { X, Globe2, Move, Layers, HelpCircle } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { getUiCopy } from '../i18n';
+import type { MapLanguage } from '../store';
 
 interface HowItWorksModalProps {
   onClose: () => void;
   darkMode: boolean;
+  language: MapLanguage;
 }
 
-export function HowItWorksModal({ onClose, darkMode }: HowItWorksModalProps) {
+export function HowItWorksModal({ onClose, darkMode, language }: HowItWorksModalProps) {
+  const copy = getUiCopy(language);
+
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="how-dialog-title">
       {/* Backdrop */}
       <div 
         className={cn("absolute inset-0 backdrop-blur-sm transition-opacity", darkMode ? "bg-black/60" : "bg-black/40")}
@@ -23,10 +28,11 @@ export function HowItWorksModal({ onClose, darkMode }: HowItWorksModalProps) {
         <div className={cn("px-6 py-4 border-b flex items-center justify-between shrink-0", darkMode ? "border-slate-800" : "border-slate-100")}>
           <h2 className={cn("text-xl font-bold flex items-center gap-2", darkMode ? "text-slate-100" : "text-slate-800")}>
             <HelpCircle className="w-5 h-5 text-emerald-500" />
-            How It Works
+            <span id="how-dialog-title">{copy.howTitle}</span>
           </h2>
           <button 
             onClick={onClose}
+            aria-label={copy.close}
             className={cn("p-2 rounded-xl transition-colors", darkMode ? "hover:bg-slate-800 text-slate-400" : "hover:bg-slate-100 text-slate-500")}
           >
             <X className="w-5 h-5" />
@@ -40,8 +46,8 @@ export function HowItWorksModal({ onClose, darkMode }: HowItWorksModalProps) {
                 <Globe2 className="w-6 h-6" />
               </div>
               <div>
-                <h4 className={cn("text-base font-semibold", darkMode ? "text-slate-200" : "text-slate-800")}>1. Search and Select</h4>
-                <p className="mt-1 opacity-80 leading-relaxed">Use the search box in the sidebar to find a country, or simply click on any country directly on the map to add it as a draggable geometry. It will appear with a random color.</p>
+                <h4 className={cn("text-base font-semibold", darkMode ? "text-slate-200" : "text-slate-800")}>{copy.stepSearchHeading}</h4>
+                <p className="mt-1 opacity-80 leading-relaxed">{copy.stepSearchBody}</p>
               </div>
             </div>
             
@@ -50,8 +56,8 @@ export function HowItWorksModal({ onClose, darkMode }: HowItWorksModalProps) {
                 <Move className="w-6 h-6" />
               </div>
               <div>
-                <h4 className={cn("text-base font-semibold", darkMode ? "text-slate-200" : "text-slate-800")}>2. Drag to Compare</h4>
-                <p className="mt-1 opacity-80 leading-relaxed">Click and drag the generated country shapes across the map. As you move them towards or away from the equator, they mathematically adjust in size to compensate for Mercator distortion, giving you a true sense of scale.</p>
+                <h4 className={cn("text-base font-semibold", darkMode ? "text-slate-200" : "text-slate-800")}>{copy.stepDragHeading}</h4>
+                <p className="mt-1 opacity-80 leading-relaxed">{copy.stepDragBody}</p>
               </div>
             </div>
 
@@ -60,8 +66,8 @@ export function HowItWorksModal({ onClose, darkMode }: HowItWorksModalProps) {
                 <Layers className="w-6 h-6" />
               </div>
               <div>
-                <h4 className={cn("text-base font-semibold", darkMode ? "text-slate-200" : "text-slate-800")}>3. Customization & Data</h4>
-                <p className="mt-1 opacity-80 leading-relaxed">Check the sidebar to change the color and adjust the opacity of each country. You'll also see real-time data including the flag, population, geographical region, and square area in km².</p>
+                <h4 className={cn("text-base font-semibold", darkMode ? "text-slate-200" : "text-slate-800")}>{copy.stepCustomizeHeading}</h4>
+                <p className="mt-1 opacity-80 leading-relaxed">{copy.stepCustomizeBody}</p>
               </div>
             </div>
           </div>

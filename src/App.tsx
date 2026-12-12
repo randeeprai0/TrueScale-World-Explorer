@@ -9,10 +9,13 @@ import { useStore, CountryFeature } from './store';
 import { Map } from './components/Map';
 import { Sidebar } from './components/Sidebar';
 import { Tooltip } from './components/Tooltip';
+import { getUiLocale } from './i18n';
 import 'leaflet/dist/leaflet.css';
 
 export default function App() {
   const setCountries = useStore((state) => state.setCountries);
+  const mapLanguage = useStore((state) => state.mapLanguage);
+  const uiLocale = getUiLocale(mapLanguage);
 
   useEffect(() => {
     async function loadData() {
@@ -49,7 +52,7 @@ export default function App() {
   }, [setCountries]);
 
   return (
-    <div className="relative w-full h-screen overflow-hidden font-sans bg-slate-900 text-slate-100 flex selection:bg-blue-500/30">
+    <div lang={uiLocale} dir={uiLocale === 'ar' ? 'rtl' : 'ltr'} className="relative w-full h-screen overflow-hidden font-sans bg-slate-900 text-slate-100 flex selection:bg-blue-500/30">
       <Map />
       <Sidebar />
       <Tooltip />

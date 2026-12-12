@@ -4,6 +4,7 @@ import L from 'leaflet';
 import { useStore, Layer } from '../store';
 import { transformGeometry, inverseTransformPoint, transformPoint, containsPoint } from '../utils/geo';
 import { cn } from '../lib/utils';
+import { getUiCopy } from '../i18n';
 
 const InteractiveLayer = React.memo(({ layer }: { layer: Layer }) => {
   const map = useMap();
@@ -207,6 +208,8 @@ function MapController() {
 function CustomMapControls() {
   const map = useMap();
   const darkMode = useStore(state => state.darkMode);
+  const mapLanguage = useStore(state => state.mapLanguage);
+  const copy = getUiCopy(mapLanguage);
   
   return (
     <div className={cn(
@@ -215,23 +218,23 @@ function CustomMapControls() {
     )}>
       <button 
         onClick={() => map.zoomIn()}
-        aria-label="Zoom in"
+        aria-label={copy.zoomIn}
         className={cn(
           "w-10 h-10 flex items-center justify-center transition-colors border-b focus:outline-none",
           darkMode ? "text-slate-300 hover:bg-slate-700 border-slate-700/50" : "text-slate-700 hover:bg-slate-100 border-slate-200/50"
         )}
-        title="Zoom In"
+        title={copy.zoomIn}
       >
         <span className="text-2xl font-light leading-none">+</span>
       </button>
       <button 
         onClick={() => map.zoomOut()}
-        aria-label="Zoom out"
+        aria-label={copy.zoomOut}
         className={cn(
           "w-10 h-10 flex items-center justify-center transition-colors focus:outline-none",
           darkMode ? "text-slate-300 hover:bg-slate-700" : "text-slate-700 hover:bg-slate-100"
         )}
-        title="Zoom Out"
+        title={copy.zoomOut}
       >
         <span className="text-2xl font-light leading-none">−</span>
       </button>
@@ -244,6 +247,7 @@ export function Map() {
   const darkMode = useStore(state => state.darkMode);
   const projection = useStore(state => state.projection);
   const countries = useStore(state => state.countries);
+  const mapLanguage = useStore(state => state.mapLanguage);
 
   // When switching to equirectangular, we can't easily change the leaflet CRS on the fly inside MapContainer
   // without remounting it, but we can change the Map CRS by providing a key to MapContainer
@@ -304,8 +308,8 @@ export function Map() {
           </>
         ) : (
           <TileLayer
-            key={darkMode ? 'dark' : 'light'}
-            url="https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}"
+            key={`${darkMode ? 'dark' : 'light'}-${mapLanguage}`}
+            url={`https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=${mapLanguage}`}
             className={darkMode ? 'dark-map-tiles' : ''}
             attribution='&copy; <a href="https://www.google.com/maps">Google Maps</a>'
           />

@@ -1,14 +1,19 @@
 import { X, Info } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { formatUiText, getUiCopy } from '../i18n';
+import type { MapLanguage } from '../store';
 
 interface AboutModalProps {
   onClose: () => void;
   darkMode: boolean;
+  language: MapLanguage;
 }
 
-export function AboutModal({ onClose, darkMode }: AboutModalProps) {
+export function AboutModal({ onClose, darkMode, language }: AboutModalProps) {
+  const copy = getUiCopy(language);
+
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="about-dialog-title">
       {/* Backdrop */}
       <div 
         className={cn("absolute inset-0 backdrop-blur-sm transition-opacity", darkMode ? "bg-black/60" : "bg-black/40")}
@@ -23,10 +28,11 @@ export function AboutModal({ onClose, darkMode }: AboutModalProps) {
         <div className={cn("px-6 py-4 border-b flex items-center justify-between shrink-0", darkMode ? "border-slate-800" : "border-slate-100")}>
           <h2 className={cn("text-xl font-bold flex items-center gap-2", darkMode ? "text-slate-100" : "text-slate-800")}>
             <Info className="w-5 h-5 text-blue-500" />
-            About True Size
+            <span id="about-dialog-title">{copy.aboutTitle}</span>
           </h2>
           <button 
             onClick={onClose}
+            aria-label={copy.close}
             className={cn("p-2 rounded-xl transition-colors", darkMode ? "hover:bg-slate-800 text-slate-400" : "hover:bg-slate-100 text-slate-500")}
           >
             <X className="w-5 h-5" />
@@ -35,31 +41,31 @@ export function AboutModal({ onClose, darkMode }: AboutModalProps) {
         
         <div className={cn("p-6 overflow-y-auto space-y-6 text-sm leading-relaxed", darkMode ? "text-slate-300" : "text-slate-600")}>
           <section>
-            <h3 className={cn("text-base font-semibold mb-2", darkMode ? "text-slate-200" : "text-slate-800")}>The Mercator Projection Problem</h3>
+            <h3 className={cn("text-base font-semibold mb-2", darkMode ? "text-slate-200" : "text-slate-800")}>{copy.mercatorProblemHeading}</h3>
             <p>
-              Most interactive web maps use the Mercator projection. While excellent for navigation because it preserves local angles, it vastly distorts the relative size of landmasses, especially near the poles. For example, Greenland appears roughly the size of Africa, even though Africa is actually 14 times larger!
+              {copy.mercatorProblemBody}
             </p>
           </section>
           
           <section>
-            <h3 className={cn("text-base font-semibold mb-2", darkMode ? "text-slate-200" : "text-slate-800")}>Discover the True Size</h3>
+            <h3 className={cn("text-base font-semibold mb-2", darkMode ? "text-slate-200" : "text-slate-800")}>{copy.trueSizeHeading}</h3>
             <p>
-              This application helps visualize the real size of countries by dynamically transforming their geometries. As you move a country away from the equator on a Mercator map, its coordinates are mathematically inflated. This app reverses that distortion so you can drag any country onto the equator or next to another to see its true size relative to its surroundings.
+              {copy.trueSizeBody}
             </p>
           </section>
           
           <section>
-            <h3 className={cn("text-base font-semibold mb-2", darkMode ? "text-slate-200" : "text-slate-800")}>About</h3>
+            <h3 className={cn("text-base font-semibold mb-2", darkMode ? "text-slate-200" : "text-slate-800")}>{copy.aboutSectionHeading}</h3>
             <p>
-              Inspired by thetruesize.com, this tool is built to provide an interactive way to explore global geography and understand the challenges of projecting a 3D globe onto a 2D surface.
+              {copy.aboutBody}
             </p>
           </section>
 
           <section className={cn("pt-4 border-t", darkMode ? "border-slate-800" : "border-slate-100")}>
-            <h3 className={cn("text-base font-semibold mb-3", darkMode ? "text-slate-200" : "text-slate-800")}>Developer</h3>
+            <h3 className={cn("text-base font-semibold mb-3", darkMode ? "text-slate-200" : "text-slate-800")}>{copy.developerHeading}</h3>
             <div className="flex flex-col gap-3">
               <p>
-                Created with passion by <strong>Randeep Rai</strong>. If you found this tool useful, consider supporting the developer and following on social media to stay updated!
+                {formatUiText(copy.developerBody, { name: 'Randeep Rai' })}
               </p>
               <div className="flex flex-wrap gap-3 mt-2">
                 <a 
