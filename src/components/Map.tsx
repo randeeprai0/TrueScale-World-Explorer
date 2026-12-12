@@ -305,9 +305,9 @@ export function Map() {
         ) : (
           <TileLayer
             key={darkMode ? 'dark' : 'light'}
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            url="https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}"
             className={darkMode ? 'dark-map-tiles' : ''}
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            attribution='&copy; <a href="https://www.google.com/maps">Google Maps</a>'
           />
         )}
         <ScaleControl position="bottomright" />
