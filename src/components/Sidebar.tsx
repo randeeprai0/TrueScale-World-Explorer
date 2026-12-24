@@ -5,7 +5,6 @@ import { cn } from '../lib/utils';
 import { formatUiText, getLocalizedLanguageName, getLocalizedRegionName, getUiCopy, getUiLocale } from '../i18n';
 import { AboutModal } from './AboutModal';
 import { HowItWorksModal } from './HowItWorksModal';
-import { toPng } from 'html-to-image';
 
 export function Sidebar() {
   const { 
@@ -60,6 +59,7 @@ export function Sidebar() {
       // Wait a moment for UI states to settle if needed
       await new Promise(resolve => setTimeout(resolve, 100));
 
+      const { toPng } = await import('html-to-image');
       const dataUrl = await toPng(mapElement, {
         cacheBust: true,
         // Optional: you can filter out map controls if you don't want them in the screenshot

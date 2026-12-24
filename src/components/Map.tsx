@@ -248,6 +248,7 @@ export function Map() {
   const projection = useStore(state => state.projection);
   const countries = useStore(state => state.countries);
   const mapLanguage = useStore(state => state.mapLanguage);
+  const indiaHighlight = countries.find(c => c.properties?.name?.toLowerCase() === 'india');
 
   // When switching to equirectangular, we can't easily change the leaflet CRS on the fly inside MapContainer
   // without remounting it, but we can change the Map CRS by providing a key to MapContainer
@@ -283,10 +284,10 @@ export function Map() {
                  interactive={false}
                />
             ))}
-            {darkMode && (
+            {darkMode && indiaHighlight && (
               <GeoJSON
                 key="india-highlight"
-                data={countries.find(c => c.properties?.name?.toLowerCase() === 'india')}
+                data={indiaHighlight}
                 style={{
                   fillColor: 'transparent',
                   color: '#f97316',
